@@ -5,7 +5,7 @@ description: Tear down a git worktree created by workon when the task is done. U
 
 # Worktree Cleanup
 
-Tear down a worktree that was created with `workon`. The scope is deliberately narrow: remove the worktree directory and its git registration, and nothing else. Local and remote branches are left untouched — the git provider's auto-delete-on-merge takes care of merged branches, and unmerged branches stay around so no work is lost.
+Tear down a worktree that was created with `worktree-setup`. The scope is deliberately narrow: remove the worktree directory and its git registration, and nothing else. Local and remote branches are left untouched — the git provider's auto-delete-on-merge takes care of merged branches, and unmerged branches stay around so no work is lost.
 
 ## Gathering context
 
@@ -19,16 +19,18 @@ If the context is unclear, ask a targeted question; if the signal is strong ("do
 
 ## Running cleanup
 
-Use the **Bash tool** to source and run the bundled `cleanup` shell function. The script lives at `scripts/worktrees-cleanup.sh` relative to this skill's directory.
+Use the **Bash tool** to run the bundled `worktree-cleanup` script. The script lives at `scripts/worktree-cleanup` relative to this skill's directory.
 
 ```bash
-source <this-skill-dir>/scripts/worktrees-cleanup.sh && cleanup [<branch>] [--force]
+<this-skill-dir>/scripts/worktree-cleanup [<branch>] [--force]
 ```
 
 Replace `<this-skill-dir>` with the actual absolute path to this skill's directory.
 
+(After `make install`, humans can also invoke the same script as `worktree-cleanup` on their `PATH`.)
+
 - **No branch argument** (preferred shorthand): the helper uses the branch currently checked out in the CWD's worktree. Only works when CWD is inside a linked worktree — it errors out if run from the main repo without an argument.
-- **Explicit branch**: pass the same name you'd pass to `workon` (e.g. `feature/user-auth-flow_add-oauth`). Works from anywhere inside the repo.
+- **Explicit branch**: pass the same name you'd pass to `worktree-setup` (e.g. `feature/user-auth-flow_add-oauth`). Works from anywhere inside the repo.
 - **`--force`**: maps to `git worktree remove --force`. Only use this when the user has explicitly agreed to discard uncommitted changes.
 
 The helper is **idempotent** — safe to re-run. If the worktree was already gone it prints `nothing to clean up: <dir>` and exits 0.

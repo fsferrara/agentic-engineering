@@ -24,7 +24,7 @@ Try to batch your questions into a single message rather than asking one at a ti
 
 ## Determining the branch name
 
-If the user already named a branch (e.g. "start working on `feature/dark-mode`", "resume `bugfix/login-null`", "check out `origin/feature/foo`"), use that name verbatim — don't rewrite their prefix or add one. `workon` handles both brand-new and existing branches, so you don't need to check which kind it is before running.
+If the user already named a branch (e.g. "start working on `feature/dark-mode`", "resume `bugfix/login-null`", "check out `origin/feature/foo`"), use that name verbatim — don't rewrite their prefix or add one. `worktree-setup` handles both brand-new and existing branches, so you don't need to check which kind it is before running.
 
 If they didn't name one, generate it from the spec content or their description using this default convention:
 
@@ -45,25 +45,27 @@ When you generate a name, show it to the user and let them correct it before you
 
 ## Creating the worktree
 
-Use the **Bash tool** to run the bundled `workon` shell function. Do not use the built-in `EnterWorktree` tool or any other worktree mechanism — always use the bundled script so that the branch naming and directory layout conventions are respected.
+Use the **Bash tool** to run the bundled `worktree-setup` script. Do not use the built-in `EnterWorktree` tool or any other worktree mechanism — always use the bundled script so that the branch naming and directory layout conventions are respected.
 
-The script lives at `scripts/worktrees-setup.sh` relative to this skill's directory.
+The script lives at `scripts/worktree-setup` relative to this skill's directory.
 
 ```bash
-source <this-skill-dir>/scripts/worktrees-setup.sh && workon "<branch-name>" [base]
+<this-skill-dir>/scripts/worktree-setup "<branch-name>" [base]
 ```
 
 Replace `<this-skill-dir>` with the actual absolute path to this skill's directory.
 
-If the user specified a base branch (e.g., `develop`, `main`), pass it as the second argument. Otherwise `workon` defaults to HEAD.
+(After `make install`, humans can also invoke the same script as `worktree-setup` on their `PATH`.)
+
+If the user specified a base branch (e.g., `develop`, `main`), pass it as the second argument. Otherwise `worktree-setup` defaults to HEAD.
 
 On success, the script prints the absolute path to the created worktree directory. Capture this path from the output — use it when reporting completion.
 
-`workon` is safe to re-run and handles the common states automatically: if the worktree already exists for that branch it just prints the path; if the branch exists locally or only on a remote it checks it out (creating a tracking branch for the remote case) instead of erroring. You don't need to pre-check any of this — just call `workon` and report whatever path it prints.
+`worktree-setup` is safe to re-run and handles the common states automatically: if the worktree already exists for that branch it just prints the path; if the branch exists locally or only on a remote it checks it out (creating a tracking branch for the remote case) instead of erroring. You don't need to pre-check any of this — just call `worktree-setup` and report whatever path it prints.
 
 **Requirements:**
 - The command must be run from the root of a git repository. If the current directory is not a repo root, tell the user and ask them to navigate there first.
-- If the target directory already exists but isn't a worktree for this branch, `workon` will error to avoid clobbering it. Pass that along to the user and ask how to proceed.
+- If the target directory already exists but isn't a worktree for this branch, `worktree-setup` will error to avoid clobbering it. Pass that along to the user and ask how to proceed.
 
 ## Reporting completion
 
