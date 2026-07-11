@@ -1,10 +1,19 @@
 #!/usr/bin/env sh
+#
 # Shared symlink helpers. Sourced by per-runtime install/uninstall/status
 # scripts after exporting REPO_ROOT. Pure POSIX sh, no side-effects on source.
 #
-# POSIX sh has no `local`, so helpers and their callers must not share variable
-# names. The convention here: outer (per-tree/per-file) helpers use `_o*`
-# names, inner one-shot helpers use `_i*` names.
+# Usage:
+#   . "$REPO_ROOT/scripts/lib/symlink.sh"
+#
+# Functions:
+#   link_tree SRC_PARENT DEST_PARENT
+#   link_file SRC_FILE DEST_DIR
+#   unlink_tree SRC_PARENT DEST_PARENT
+#   unlink_file SRC_FILE DEST_DIR
+#   status_tree SRC_PARENT DEST_PARENT
+#   status_file SRC_FILE DEST_DIR
+
 
 _skip_count=0
 
