@@ -1,4 +1,4 @@
-# Part 3: Coding Agents
+# Part 3: Agentic Engineering
 
 This part covers coding agents specifically. It starts with what distinguishes an agent from a chat assistant, walks through how agents work internally, and then focuses on the practical skills of prompt engineering, context engineering, and configuring an agent for repeatable behavior.
 
