@@ -10,7 +10,7 @@ A living handbook for engineers and tech leads.
 
 - [Part 1: Process Foundations](book/part1-process/README.md)
 - [Part 2: AI Fundamentals](book/part2-ai-fundamentals/README.md)
-- [Part 3: Coding Agents](book/part3-coding-agents/README.md)
+- [Part 3: Coding Agents](book/part3-agentic-engineering/README.md)
 - [Appendices](book/appendices/README.md)
 
 ---
@@ -23,7 +23,7 @@ The [`skills/`](skills/) directory contains practical companion files referenced
 
 ## Community
 
-Have a question or idea? Join the conversation in [GitHub Discussions](https://github.com/fsferrara/coding-agents/discussions).
+Have a question or idea? Join the conversation in [GitHub Discussions](https://github.com/fsferrara/agentic-engineering/discussions).
 
 ---
 

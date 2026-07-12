@@ -12,7 +12,7 @@ The three parts build on each other but can be read independently:
 
 - **[Part 1: Process Foundations](part1-process/README.md)** grounds coding agents in the process context they operate in.
 - **[Part 2: AI Fundamentals](part2-ai-fundamentals/README.md)** gives you a working mental model of the underlying AI technology.
-- **[Part 3: Coding Agents](part3-coding-agents/README.md)** covers coding agents specifically: what they are, how they work, and how to configure and use them effectively.
+- **[Part 3: Coding Agents](part3-agentic-engineering/README.md)** covers coding agents specifically: what they are, how they work, and how to configure and use them effectively.
 
 The [Appendices](appendices/README.md) include a glossary of terms and a guide mapping chapters to companion files.
 

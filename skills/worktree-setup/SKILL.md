@@ -72,6 +72,6 @@ On success, the script prints the absolute path to the created worktree director
 After creating the worktree, tell the user:
 - The worktree is ready (briefly note whether this was a new branch, a resumed local branch, or a freshly tracked remote branch, if the git output makes that clear)
 - The branch name (e.g., `feature/user-auth-flow_add-oauth-support`)
-- The full path to the worktree directory (e.g., `/Users/.../coding-agents.wt/user-auth-flow_add-oauth-support/`)
+- The full path to the worktree directory (e.g., `/Users/.../agentic-engineering.wt/user-auth-flow_add-oauth-support/`)
 
-If a follow-up agent will continue the work, clearly state the worktree path so it knows where to operate. All worktrees for a given repo live together under a sibling folder named `<repo-name>.wt/`. The worktree's own directory name is the branch name without the type prefix (the part after the last `/`) — so `feature/user-auth-flow_add-oauth-support` in the `coding-agents` repo lands at `../coding-agents.wt/user-auth-flow_add-oauth-support/`.
+If a follow-up agent will continue the work, clearly state the worktree path so it knows where to operate. All worktrees for a given repo live together under a sibling folder named `<repo-name>.wt/`. The worktree's own directory name is the branch name without the type prefix (the part after the last `/`) — so `feature/user-auth-flow_add-oauth-support` in the `agentic-engineering` repo lands at `../agentic-engineering.wt/user-auth-flow_add-oauth-support/`.

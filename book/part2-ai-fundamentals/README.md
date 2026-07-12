@@ -6,4 +6,4 @@ You do not need to understand machine learning to use coding agents effectively,
 
 ---
 
-[← Part 1](../part1-process/README.md) · [Back to table of contents](../../README.md) · [Next: Part 3 →](../part3-coding-agents/README.md)
+[← Part 1](../part1-process/README.md) · [Back to table of contents](../../README.md) · [Next: Part 3 →](../part3-agentic-engineering/README.md)
