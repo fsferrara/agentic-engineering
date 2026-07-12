@@ -83,6 +83,7 @@ upgrade: check-tools ## Upgrade globals, or PKG to its latest release
 	fi
 
 doctor: check-tools ## Run npm diagnostics
+	@npm config fix
 	@npm doctor
 
 cache-verify: check-tools ## Verify and garbage-collect npm cache data
