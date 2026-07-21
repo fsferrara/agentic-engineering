@@ -67,3 +67,14 @@ Expected output:
 - MUST ...
 - SHOULD ...
 - MUST NOT ...
+
+---
+
+## Design
+@design.md
+
+---
+
+## Tasks
+@tasks.md
+

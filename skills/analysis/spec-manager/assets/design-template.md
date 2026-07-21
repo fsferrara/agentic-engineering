@@ -32,3 +32,9 @@
 <!-- Relative links to files in this spec folder. -->
 - Mockup: ./design/mockup.png
 - Flow diagram: ./design/flow.mermaid
+
+---
+
+## Tasks
+@tasks.md
+
