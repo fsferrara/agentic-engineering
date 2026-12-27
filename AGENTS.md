@@ -2,15 +2,11 @@
 
 ## Project Structure & Module Organization
 
-This repository is a Markdown-first handbook with reusable agent resources. `book/` contains the published material, organized into numbered parts; each part and chapter uses a `README.md` as its entry point. `skills/<category>/<skill>/` stores reusable skills, with instructions in `SKILL.md` and optional `references/`, `scripts/`, or `assets/`. Agent definitions live under `agents/<role>/`. Use `scripts/` for repository-wide utilities and `drafts/` for unfinished material.
+This repository is a Markdown-first handbook with reusable agent resources. `book/` contains the published material, organized into numbered parts; each part and chapter uses a `README.md` as its entry point. `skills/<category>/<skill>/` stores reusable skills, with instructions in `SKILL.md` and optional `references/` or `assets/`. Agent definitions live under `agents/<role>/`. Use `drafts/` for unfinished material.
 
 ## Build, Test, and Development Commands
 
 There is no documentation build step; content must render directly on GitHub.
-
-- `./scripts/list-skills.sh` lists every tracked skill in a stable order.
-- `./scripts/link-skills.sh` links repository skills into local agent-harness directories. Review its effects before running because it updates files under your home directory.
-- `bash -n scripts/*.sh` checks top-level shell scripts for syntax errors.
 
 ## Coding Style & Naming Conventions
 
@@ -18,7 +14,7 @@ Follow `.editorconfig`: UTF-8, final newline, spaces only, four-space indentatio
 
 ## Testing Guidelines
 
-The repository has no automated test suite or coverage threshold. Validate the artifact you changed: run `bash -n` for shell scripts, execute relevant utilities where safe, and inspect Markdown rendering and relative links. For skills, confirm that instructions, referenced files, and example paths agree.
+The repository has no automated test suite or coverage threshold. Validate the artifact you changed: execute relevant utilities where safe, and inspect Markdown rendering and relative links. For skills, confirm that instructions, referenced files, and example paths agree.
 
 ## Commit & Pull Request Guidelines
 
