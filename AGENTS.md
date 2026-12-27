@@ -2,7 +2,12 @@
 
 ## Project Structure & Module Organization
 
-This repository is a Markdown-first handbook with reusable agent resources. `book/` contains the published material, organized into numbered parts; each part and chapter uses a `README.md` as its entry point. `skills/<category>/<skill>/` stores reusable skills, with instructions in `SKILL.md` and optional `references/` or `assets/`. Agent definitions live under `agents/<role>/`. Use `drafts/` for unfinished material.
+This repository is a Markdown-first handbook with reusable agent resources:
+
+- `book/` contains the published material, organized into numbered parts; each part and chapter uses a `README.md` as its entry point.
+- `skills/<category>/<skill>/` stores reusable skills, with instructions in `SKILL.md` and optional `references/` or `assets/`.
+- Agent definitions live under `agents/<role>/`.
+- Use `drafts/` for unfinished material.
 
 ## Build, Test, and Development Commands
 
@@ -10,14 +15,6 @@ There is no documentation build step; content must render directly on GitHub.
 
 ## Coding Style & Naming Conventions
 
-Follow `.editorconfig`: UTF-8, final newline, spaces only, four-space indentation by default, and two spaces for Markdown, YAML, and JSON. Keep Markdown scannable with descriptive headings, short paragraphs, relative links, and fenced command examples. Name skill entry points exactly `SKILL.md`; use lowercase kebab-case for skill directories (for example, `skills/testing/test-driven-development/`). Shell scripts should use Bash, `set -euo pipefail`, and quoted variables.
+Follow `.editorconfig`.
 
-## Testing Guidelines
-
-The repository has no automated test suite or coverage threshold. Validate the artifact you changed: execute relevant utilities where safe, and inspect Markdown rendering and relative links. For skills, confirm that instructions, referenced files, and example paths agree.
-
-## Commit & Pull Request Guidelines
-
-Recent history primarily uses Conventional Commit prefixes such as `feat:` and `fix:`. Write imperative, focused subjects under 72 characters and reference issues when relevant (`Fixes #12`). Use descriptive branches such as `fix/typo-in-chapter-3` or `content/new-prompt-patterns`.
-
-Pull requests should explain the purpose and scope, link related issues, and note validation performed. Include screenshots only when rendered output materially changes. All changes require review for accuracy, consistency, and fit with the handbook; contributions are released under CC0.
+Keep Markdown scannable with descriptive headings, short paragraphs, relative links, and fenced command examples. Use lowercase kebab-case for skill directories (for example, `skills/testing/test-driven-development/`).
